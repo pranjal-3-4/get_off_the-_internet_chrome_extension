@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Get Off the Internet</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      width: 280px;
+      padding: 22px 20px 18px;
+      background: linear-gradient(160deg, #2a1646 0%, #170b2b 100%);
+      color: #fff;
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+    }
+
+    /* ghost */
+    .ghost-wrap {
+      position: relative;
+      width: 90px;
+      margin: 0 auto 6px;
+      animation: bob 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 6px 10px rgba(255, 92, 138, 0.35));
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%      { transform: translateY(-6px) rotate(3deg); }
+    }
+    .zzz {
+      display: none;
+      position: absolute;
+      top: -4px;
+      right: -22px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #c9b6ff;
+    }
+    body.off .zzz { display: block; }
+    body.off .ghost-wrap { animation-duration: 4.5s; opacity: 0.8; }
+
+    /* eyes: open when on, closed when off */
+    body.off #eyesOpen { display: none; }
+    body:not(.off) #eyesClosed { display: none; }
+
+    h1 {
+      margin: 6px 0 2px;
+      font-size: 19px;
+      letter-spacing: 0.2px;
+    }
+    .tagline {
+      margin: 0 0 18px;
+      font-size: 12.5px;
+      color: #b9a5e8;
+    }
+
+    /* the on/off card */
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .card .label { text-align: left; }
+    .card .label b { display: block; font-size: 14px; }
+    .card .label span { font-size: 12px; color: #b9a5e8; }
+
+    /* toggle switch */
+    .switch { position: relative; width: 52px; height: 30px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #4a3a66;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 4px;
+      top: 4px;
+      background: #fff;
+      border-radius: 50%;
+      transition: transform 0.25s;
+    }
+    .switch input:checked + .slider { background: #ff5c8a; }
+    .switch input:checked + .slider::before { transform: translateX(22px); }
+
+    /* stat */
+    .stat {
+      font-size: 12.5px;
+      color: #d9ccf5;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 92, 138, 0.12);
+    }
+    .stat strong { color: #ff8fb1; }
+
+    .footer {
+      margin-top: 14px;
+      font-size: 11px;
+      color: #7e6aa8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ghost-wrap">
+    <span class="zzz">z z</span>
+    <svg viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg">
+      <path d="M10 62 C10 30 28 10 50 10 C72 10 90 30 90 62 V92
+               a13.33 13.33 0 0 1 -26.67 0
+               a13.33 13.33 0 0 1 -26.67 0
+               a13.33 13.33 0 0 1 -26.66 0 Z"
+            fill="white" stroke="#e6e0ff" stroke-width="3"/>
+      <circle cx="8" cy="76" r="7" fill="white" stroke="#e6e0ff" stroke-width="2"/>
+      <circle cx="92" cy="76" r="7" fill="white" stroke="#e6e0ff" stroke-width="2"/>
+
+      <g id="eyesOpen">
+        <circle cx="36" cy="56" r="7" fill="#222"/>
+        <circle cx="64" cy="56" r="7" fill="#222"/>
+        <circle cx="38.5" cy="53" r="2.5" fill="white"/>
+        <circle cx="66.5" cy="53" r="2.5" fill="white"/>
+      </g>
+      <g id="eyesClosed">
+        <path d="M29 56 q7 6 14 0" stroke="#222" stroke-width="2.5"
+              fill="none" stroke-linecap="round"/>
+        <path d="M57 56 q7 6 14 0" stroke="#222" stroke-width="2.5"
+              fill="none" stroke-linecap="round"/>
+      </g>
+
+      <ellipse cx="22" cy="70" rx="6" ry="4" fill="#ff8fb1" opacity="0.6"/>
+      <ellipse cx="78" cy="70" rx="6" ry="4" fill="#ff8fb1" opacity="0.6"/>
+      <path d="M44 68 q6 6 12 0" stroke="#222" stroke-width="2.5"
+            fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <h1>Get Off the Internet</h1>
+  <p class="tagline">your tiny internet bodyguard</p>
+
+  <div class="card">
+    <div class="label">
+      <b>Instagram</b>
+      <span id="status">On guard ♡</span>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="stat">
+    Ghost has closed Instagram <strong id="count">0 times</strong>
+  </div>
+
+  <div class="footer">12 reels or ~22 posts and she steps in</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
