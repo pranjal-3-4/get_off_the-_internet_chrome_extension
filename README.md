@@ -53,3 +53,10 @@ At the top of `content.js`:
 
 - YouTube Shorts and other platforms
 - Different characters
+
+- This is a personal project I built to learn JavaScript and Chrome extensions.
+The idea, the design (the ghost, the 12 reel / 22 post limits, the pause rule)
+and all the testing are mine. The code itself was written with AI help, using
+Claude and ChatGPT. I describe what I want and what I'm seeing (often with
+screenshots), they write and explain the code, and I test it on Instagram and
+go back when something breaks.
