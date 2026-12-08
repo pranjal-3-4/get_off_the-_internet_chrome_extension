@@ -7,7 +7,7 @@ fake tab at the top of the page, clicks its ✕, and the real Instagram tab clos
 
 ## What it does
 
-- Counts consecutive **Reels** (default: 12) and **feed posts** (default: about 22)
+- Counts consecutive Reels (default: 12) and feed posts (default: about 22)
 - Ignores DMs, profiles, stories and reading single posts
 - Resets the count if you leave the feed or pause for 60 seconds, so normal
   browsing isn't interrupted
@@ -18,7 +18,7 @@ fake tab at the top of the page, clicks its ✕, and the real Instagram tab clos
 
 It isn't on the Chrome Web Store yet, so you load it manually:
 
-1. Download this repo (green Code button, then Download ZIP) and unzip it
+1. Download this repo and unzip it
 2. Open `chrome://extensions` in Chrome
 3. Turn on Developer mode (top right)
 4. Click Load unpacked and select the unzipped folder
